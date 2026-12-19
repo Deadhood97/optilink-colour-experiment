@@ -1,0 +1,10 @@
+:root { font: 16px/1.5 system-ui, sans-serif; color: #1a2030; background: #f3f5fa; }
+body { margin: 0; } main { max-width: 700px; margin: auto; padding: 1rem; }
+section, details { background: white; padding: 1rem; margin: 1rem 0; border-radius: .6rem; }
+label { display: block; margin-top: .8rem; font-weight: 600; }
+textarea, select { box-sizing: border-box; width: 100%; padding: .6rem; font: inherit; }
+button { margin-top: .8rem; padding: .7rem 1rem; font: inherit; cursor: pointer; }
+canvas { display: block; width: min(100%, 480px); height: auto; image-rendering: pixelated; }
+canvas[hidden], video[hidden] { display: none; }
+video { width: min(100%, 480px); display: block; margin-top: 1rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; } summary { cursor: pointer; font-weight: 700; }
