@@ -13,7 +13,7 @@
 <p id="jab-encode-status" role="status"></p><img id="jab-image" alt="Generated JAB Code" hidden>
 <p>Keep the whole code visible, with a little space around it. Try different distances and screen brightness.</p>
 <button id="jab-start" type="button">Start JAB camera</button> <button id="jab-stop" type="button" hidden>Stop JAB camera</button>
-<video id="jab-video" playsinline muted hidden></video><label for="jab-file">Or import a JAB photo</label><input id="jab-file" type="file" accept="image/*">
+<video id="jab-video" autoplay playsinline muted hidden></video><label for="jab-file">Or import a JAB photo</label><input id="jab-file" type="file" accept="image/*">
 <p id="jab-scan-status" role="status"></p><div id="jab-result" hidden><strong>Decoded JAB text</strong><pre id="jab-decoded"></pre></div></section>
 <section><h2>Standard QR: make a code</h2>
 <form id="qr-form"><label for="qr-text">Text to encode</label><textarea id="qr-text" maxlength="200" rows="3">Hello from OptiLink!</textarea>
@@ -29,4 +29,4 @@
 <details><summary>Original colour grid experiment</summary><p>Photograph the grid, crop to its edges, and import the image. No perspective correction is performed. Calibration uses the first cells. An exact match measures consistency with the calibration, not accurate reproduction of the intended colours.</p>
 <label for="palette">Palette</label><select id="palette"><option value="2">Monochrome</option><option value="4">Four colours</option><option value="8">Eight colours</option></select><p><canvas id="grid" width="640" height="640"></canvas></p>
 <label for="image">Import cropped photo</label><input type="file" id="image" accept="image/*"><p id="result" role="status"></p><pre id="matrix"></pre><p>Rows: expected classes. Columns: observed classes and rejected.</p></details>
-</main><script src="vendor/qrcode-generator.js"></script><script src="vendor/jsQR.js"></script><script src="qr.js"></script><script src="qr-ui.js"></script><script src="jab-ui.js"></script><script src="classifier.js"></script><script src="lab.js"></script></body></html>
+</main><script src="vendor/qrcode-generator.js"></script><script src="vendor/jsQR.js"></script><script src="qr.js"></script><script src="qr-ui.js"></script><script src="camera.js"></script><script src="jab-ui.js"></script><script src="classifier.js"></script><script src="lab.js"></script></body></html>

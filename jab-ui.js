@@ -65,7 +65,7 @@
     return runWorker('jab-decode-worker.js', {image}, worker => { scanWorker = worker; });
   }
   $('jab-start').addEventListener('click', async () => {
-    if (!navigator.mediaDevices?.getUserMedia) { $('jab-scan-status').textContent = 'Camera unavailable. Use HTTPS or import a photo.'; return; }
+    if (!navigator.mediaDevices?.getUserMedia) { $('jab-scan-status').textContent = 'Camera access is unavailable in this browser. Open this page in Safari or Chrome over HTTPS, or import a photo.'; return; }
     stop();
     const current = generation;
     $('jab-start').disabled = true;
@@ -73,9 +73,12 @@
     $('jab-result').hidden = true;
     $('jab-scan-status').textContent = 'Requesting camera access…';
     try {
-      const next = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}, audio:false});
+      const next = await ExperimentCamera.open(navigator.mediaDevices);
       if (current !== generation) { next.getTracks().forEach(track => track.stop()); return; }
       stream = next;
+      for (const track of next.getVideoTracks()) track.addEventListener('ended', () => {
+        if (current === generation) { stop(); $('jab-scan-status').textContent = 'The camera stopped. Close other camera apps and try again.'; }
+      }, {once: true});
       video.srcObject = stream;
       video.hidden = false;
       await video.play();
@@ -94,8 +97,8 @@
         if (current === generation) timer = setTimeout(scan, 250);
       };
       scan();
-    } catch {
-      if (current === generation) { stop(); $('jab-scan-status').textContent = 'Could not start camera. Check permission or import a photo.'; }
+    } catch (error) {
+      if (current === generation) { stop(); $('jab-scan-status').textContent = ExperimentCamera.errorMessage(error); }
     }
   });
   $('jab-stop').addEventListener('click', () => { stop(); $('jab-scan-status').textContent = 'Camera stopped.'; });
