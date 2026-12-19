@@ -1,0 +1,15 @@
+<!doctype html><pre id="result">RUNNING</pre><script type="module">
+const output = document.getElementById('result');
+function work(script, data) { return new Promise((resolve, reject) => { const w = new Worker(script, {type:'module'}); const t = setTimeout(()=>{w.terminate();reject(Error('timeout'));},30000); w.onmessage = ({data}) => { clearTimeout(t);w.terminate(); data.ok ? resolve(data.value) : reject(Error(data.error)); }; w.onerror = e=>{clearTimeout(t);w.terminate();reject(Error(e.message));}; w.postMessage(data); }); }
+try {
+ for (const text of ['Hello from JAB Code!', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890']) {
+  const img = await work('jab-worker.js', {kind:'encode',text});
+  const decoded = await work('jab-decode-worker.js', {image:img});
+  if (decoded !== text) throw Error('Mismatch: '+decoded);
+ }
+ let rejected = false;
+ try { const c=document.createElement('canvas'); c.width=c.height=200; await work('jab-decode-worker.js',{image:c.toDataURL()}); } catch { rejected=true; }
+ if (!rejected) throw Error('Blank image was not rejected');
+ output.textContent = 'PASS two round trips and blank image rejection';
+} catch(e) {output.textContent = 'FAIL '+e.stack;}
+</script>

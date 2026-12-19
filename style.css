@@ -8,3 +8,5 @@ canvas { display: block; width: min(100%, 480px); height: auto; image-rendering:
 canvas[hidden], video[hidden] { display: none; }
 video { width: min(100%, 480px); display: block; margin-top: 1rem; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; } summary { cursor: pointer; font-weight: 700; }
+#jab-image { display: block; max-width: min(100%, 480px); height: auto; image-rendering: pixelated; background: white; }
+#jab-image[hidden] { display: none; }

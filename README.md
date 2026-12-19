@@ -1,23 +1,25 @@
-# OptiLink colour QR experiment
+# OptiLink colour and JAB Code experiment
 
-A standalone, browser-only experiment for generating and scanning coloured standard QR codes. The dark modules use colour, but the QR format and data capacity remain unchanged. A bundled scanner reads a camera feed or imported photo locally. This is separate from the OptiLink app and does not transfer files. Real device and lighting performance is not yet validated.
+A standalone browser-only experiment for testing JAB Code and standard coloured QR codes. JAB Code uses colours to encode data and requires a JAB-compatible reader. The standard QR demo uses coloured dark modules without adding capacity. Neither demo transfers files. Camera frames and images are processed on the device. This site is separate from the OptiLink app.
 
-## Run locally
+## Run and test on devices
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://localhost:8000/`. Enter printable English text, choose a colour, and scan the generated QR code with another device. Keep the white border visible. Camera access requires HTTPS or localhost and browser permission. You can also import an image. The original colour classifier experiment remains available below the QR demo.
+Open `http://localhost:8000/` locally, or use the deployed HTTPS site on two phones. In the JAB section, make a code on one device and select **Start JAB camera** on the other. Keep the full code visible. Alternatively, import a photo. Enter 1–100 printable English characters. The bundled port runs one decode per disposable worker to isolate its memory handling; scanning may be slow. Camera access requires HTTPS or localhost and permission. Physical reliability and device performance remain unverified.
 
-## Test
+The original standard QR and colour grid experiments remain available below. The grid classifier calibrates from the first cells of the image; an exact result measures consistency with those references, not accurate reproduction of the intended colours.
+
+## Automated checks
 
 ```sh
 node --test *.test.cjs
 ```
 
-No dependencies or build step are required. The tests round-trip every palette through the bundled QR decoder. Synthetic tests do not establish physical capture reliability. The original grid classifier calibrates from the first cells of the image; an exact result measures consistency with those references, not accurate reproduction of the intended colours.
+The browser test `jab-browser-test.html` exercises real JAB encoding and decoding through the workers and checks a blank image is rejected. Serve the directory and open `/jab-browser-test.html`; it reports PASS or FAIL. Synthetic checks do not establish physical capture reliability. No install or build is required.
 
-## Deployment
+## Deployment and third-party code
 
-GitHub Pages publishes the root of the `colour-experiment` branch independently of the main OptiLink app. The bundled QR libraries and their licenses are in `vendor/`.
+GitHub Pages publishes the root of the `colour-experiment` branch independently of the main OptiLink app. The bundled QR and JAB libraries and notices are in `vendor/`. See [JABCodeJS notices](vendor/jabcodejs/NOTICE.md) for the pinned upstream source and licensing. The JAB port is unofficial, and this experiment has not been tested for interoperability with other JAB readers.
