@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OptiLink audio experiment</title></head>
+<body><main><h1>Experimental audible signals</h1>
+<p>Research only. This page sends and recognizes test tones; it does not control a transfer. Sounds are audible. Lower device volume before testing.</p>
+<p>Open this page on two devices. Start listening on one device, then send signals from the other. Try both directions. Use headphones only if safe and appropriate; speakers are needed for cross-device testing.</p>
+<label>Test signal <select id="signal"><option>READY</option><option>SLOW_DOWN</option><option>SEND_MORE</option><option>PAUSE</option><option>COMPLETE</option></select></label>
+<button id="send" type="button">Play signal</button>
+<p><button id="start" type="button">Start microphone</button> <button id="stop" type="button" disabled>Stop microphone</button></p>
+<p id="status" role="status">Microphone off.</p><p>Detected: <strong id="detected">none</strong></p><ol id="history" aria-label="Detection history"></ol>
+<p>Recognition is experimental: background noise and other sounds may cause missed or false detections. Signals are not authenticated. Microphone input is processed locally and is not recorded or sent anywhere. Closing or leaving the page stops listening.</p>
+</main><script src="classifier.js"></script><script src="lab.js"></script></body></html>

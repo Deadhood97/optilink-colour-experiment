@@ -12,6 +12,10 @@ Open `http://localhost:8000/` locally, or use the deployed HTTPS site on two pho
 
 The original standard QR and colour grid experiments remain available below. The grid classifier calibrates from the first cells of the image; an exact result measures consistency with those references, not accurate reproduction of the intended colours.
 
+## Audible control signal experiment
+
+Open `experimental-audio/` on two devices using HTTPS. Start the microphone on one device and play each signal on the other; repeat in both directions. Record correct, missed and false detections, distance, device volume and background noise. Audio is processed locally. This research page does not control transfers, and its signals are not authenticated. Physical reliability remains unverified.
+
 ## Automated checks
 
 ```sh
